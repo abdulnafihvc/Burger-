@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0E0A08;
+  --color-surface: #18120F;
+  --color-surface-raised: #221A15;
+  --color-ink: #F5EFEA;
+  --color-muted: #A89B91;
+  --color-ember: #E86A17;
+  --color-cheese: #F4B41A;
+  --color-ketchup: #C93326;
+}
+
+@layer base {
+  html {
+    background-color: #0E0A08;
+    color: #F5EFEA;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+    scroll-behavior: auto; /* Controlled smoothly by Lenis */
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: #0E0A08;
+    color: #F5EFEA;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Lenis smooth scroll base styling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Compositor-only subtle animations */
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-cue {
+  animation: scrollBounce 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes emberGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.52;
+    transform: scale(1.04);
+  }
+}
+
+.animate-ember-glow {
+  animation: emberGlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-cue,
+  .animate-ember-glow {
+    animation: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "EMBER & BUN",
+  "description": "A continuous scroll-driven 3D burger experience, shop interior walk-in, and WhatsApp ordering site for EMBER & BUN craft smashburgers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
